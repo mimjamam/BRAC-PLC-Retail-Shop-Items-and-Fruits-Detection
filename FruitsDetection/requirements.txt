@@ -1,0 +1,12 @@
+# Python dependencies for Fruits Detection module
+# Install using: pip install -r requirements.txt
+
+# Primary AI Engine - Google Gemini API
+google-generativeai>=0.3.0
+
+# Image Processing
+Pillow>=9.0.0
+
+# Optional: PyTorch (for alternative classification method)
+# torch>=2.0.0
+# torchvision>=0.15.0

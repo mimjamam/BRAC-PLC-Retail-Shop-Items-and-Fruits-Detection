@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ai_image_form" model="ir.ui.view">
+        <field name="name">ai.image.form</field>
+        <field name="model">ai.image</field>
+        <field name="arch" type="xml">
+            <form string="Shop Items and Fruits Detection">
+                <header>
+                    <button name="action_classify_fruit" 
+                            string="Classify Object" 
+                            type="object" 
+                            class="oe_highlight"
+                            invisible="state == 'classified'"/>
+                    <button name="action_reset" 
+                            string="Reset" 
+                            type="object"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,classified"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-check-circle" type="object" name="action_classify_fruit" invisible="state == 'classified'">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Classify</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Give any name of the object or fruit"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Image Upload">
+                            <field name="image_1920" widget="image" class="oe_avatar"/>
+                        </group>
+                        <group string="Classification Results" invisible="state == 'draft'">
+                            <field name="classification_result"/>
+                            <field name="confidence_score" widget="progressbar"/>
+                            <field name="classification_date"/>
+                        </group>
+                    </group>
+                    <notebook invisible="state == 'draft'">
+                        <page string="Details">
+                            <group>
+                                <group>
+                                    <field name="classification_result" readonly="1"/>
+                                    <field name="confidence_score" readonly="1"/>
+                                </group>
+                                <group>
+                                    <field name="classification_date" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ai_image_tree" model="ir.ui.view">
+        <field name="name">ai.image.tree</field>
+        <field name="model">ai.image</field>
+        <field name="arch" type="xml">
+            <tree string="Object Classifications">
+                <field name="name"/>
+                <field name="classification_result"/>
+                <field name="confidence_score" widget="progressbar"/>
+                <field name="classification_date"/>
+                <field name="state" widget="badge" decoration-success="state == 'classified'" decoration-info="state == 'draft'"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action to open the model -->
+    <record id="action_ai_image" model="ir.actions.act_window">
+        <field name="name">Shop Items and Fruits Detection</field>
+        <field name="res_model">ai.image</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Upload any image to classify
+            </p>
+            <p>
+                Click the <b>Create</b> button to upload an image (fruits, vegetables, food, products, objects) and get AI-powered classification results.
+            </p>
+        </field>
+    </record>
+
+    <!-- Main Menu -->
+    <menuitem id="menu_ai_image_root" 
+              name="Shop Items and Fruits Detection" 
+              sequence="10"
+              web_icon="FruitsDetection,static/description/icon.png"/>
+    
+    <menuitem id="menu_ai_image" 
+              name="Classify Items" 
+              parent="menu_ai_image_root" 
+              action="action_ai_image"
+              sequence="10"/>
+</odoo>
