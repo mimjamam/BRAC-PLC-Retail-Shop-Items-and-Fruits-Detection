@@ -1,0 +1,5 @@
+pybluez
+pybluez2
+bleak
+google-generativeai
+google-generativeai Pillow

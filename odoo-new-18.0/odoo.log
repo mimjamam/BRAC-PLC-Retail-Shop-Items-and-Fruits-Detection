@@ -1,0 +1,72 @@
+2025-10-20 11:05:26,187 68872 DEBUG ? odoo.netsvc: logger level set: "odoo.http.rpc.request:INFO" 
+2025-10-20 11:05:26,188 68872 DEBUG ? odoo.netsvc: logger level set: "odoo.http.rpc.response:INFO" 
+2025-10-20 11:05:26,188 68872 DEBUG ? odoo.netsvc: logger level set: ":INFO" 
+2025-10-20 11:05:26,188 68872 DEBUG ? odoo.netsvc: logger level set: "odoo:DEBUG" 
+2025-10-20 11:05:26,188 68872 DEBUG ? odoo.netsvc: logger level set: "odoo.sql_db:INFO" 
+2025-10-20 11:05:26,188 68872 DEBUG ? odoo.netsvc: logger level set: ":DEBUG" 
+2025-10-20 11:05:26,188 68872 INFO ? odoo: Odoo version 18.0 
+2025-10-20 11:05:26,188 68872 INFO ? odoo: Using configuration file at /home/monmoy/Desktop/odoo-new-18.0/odoo-server.conf 
+2025-10-20 11:05:26,188 68872 INFO ? odoo: addons paths: ['/home/monmoy/Desktop/odoo-new-18.0/odoo/addons', '/home/monmoy/.local/share/Odoo/addons/18.0', '/home/monmoy/Desktop/odoo18/addons', '/home/monmoy/Desktop/odoo18/addons_custom'] 
+2025-10-20 11:05:26,188 68872 INFO ? odoo: database: odoo@localhost:5432 
+2025-10-20 11:05:26,297 68872 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/bin/wkhtmltopdf 
+2025-10-20 11:05:26,322 68872 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/bin/wkhtmltoimage 
+2025-10-20 11:05:26,528 68872 CRITICAL ? odoo.modules.module: Couldn't load module web 
+2025-10-20 11:05:26,528 68872 ERROR ? odoo.service.server: Failed to load server-wide module `web`.
+The `web` module is provided by the addons found in the `openerp-web` project.
+Maybe you forgot to add those addons in your addons_path configuration. 
+Traceback (most recent call last):
+  File "/home/monmoy/Desktop/odoo-new-18.0/odoo/service/server.py", line 1307, in load_server_wide_modules
+    odoo.modules.module.load_openerp_module(m)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/monmoy/Desktop/odoo-new-18.0/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "/home/monmoy/Desktop/odoo18/addons/web/__init__.py", line 4, in <module>
+    from . import controllers
+  File "/home/monmoy/Desktop/odoo18/addons/web/controllers/__init__.py", line 4, in <module>
+    from . import main, pivot
+  File "/home/monmoy/Desktop/odoo18/addons/web/controllers/main.py", line 10, in <module>
+    import imghdr
+ModuleNotFoundError: No module named 'imghdr'
+2025-10-20 11:05:26,533 68872 WARNING ? odoo.service.server: 'inotify' module not installed. Code autoreload feature is disabled 
+2025-10-20 11:05:26,533 68872 DEBUG ? odoo.service.server: Setting signal handlers 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: "odoo.http.rpc.request:INFO" 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: "odoo.http.rpc.response:INFO" 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: ":INFO" 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: "odoo:DEBUG" 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: "odoo.sql_db:INFO" 
+2025-10-20 11:08:18,673 69529 DEBUG ? odoo.netsvc: logger level set: ":DEBUG" 
+2025-10-20 11:08:18,674 69529 INFO ? odoo: Odoo version 18.0 
+2025-10-20 11:08:18,674 69529 INFO ? odoo: Using configuration file at /home/monmoy/Desktop/odoo-new-18.0/odoo-server.conf 
+2025-10-20 11:08:18,674 69529 INFO ? odoo: addons paths: ['/home/monmoy/Desktop/odoo-new-18.0/odoo/addons', '/home/monmoy/.local/share/Odoo/addons/18.0', '/home/monmoy/Desktop/odoo18/addons', '/home/monmoy/Desktop/odoo18/addons_custom'] 
+2025-10-20 11:08:18,674 69529 INFO ? odoo: database: odoo@localhost:5432 
+2025-10-20 11:08:18,784 69529 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/bin/wkhtmltopdf 
+2025-10-20 11:08:18,865 69529 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltoimage binary at /usr/bin/wkhtmltoimage 
+2025-10-20 11:08:19,022 69529 CRITICAL ? odoo.modules.module: Couldn't load module web 
+2025-10-20 11:08:19,022 69529 ERROR ? odoo.service.server: Failed to load server-wide module `web`.
+The `web` module is provided by the addons found in the `openerp-web` project.
+Maybe you forgot to add those addons in your addons_path configuration. 
+Traceback (most recent call last):
+  File "/home/monmoy/Desktop/odoo-new-18.0/odoo/service/server.py", line 1307, in load_server_wide_modules
+    odoo.modules.module.load_openerp_module(m)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/monmoy/Desktop/odoo-new-18.0/odoo/modules/module.py", line 384, in load_openerp_module
+    __import__(qualname)
+    ~~~~~~~~~~^^^^^^^^^^
+  File "/home/monmoy/Desktop/odoo18/addons/web/__init__.py", line 4, in <module>
+    from . import controllers
+  File "/home/monmoy/Desktop/odoo18/addons/web/controllers/__init__.py", line 4, in <module>
+    from . import main, pivot
+  File "/home/monmoy/Desktop/odoo18/addons/web/controllers/main.py", line 10, in <module>
+    import imghdr
+ModuleNotFoundError: No module named 'imghdr'
+2025-10-20 11:08:19,026 69529 DEBUG ? odoo.service.server: Setting signal handlers 
+2025-10-20 11:08:19,026 69529 INFO ? odoo.service.server: HTTP service (werkzeug) running on monmoy:8080 
+2025-10-20 11:08:19,028 69529 DEBUG ? odoo.service.server: cron0 started! 
+2025-10-20 11:08:19,028 69529 DEBUG ? odoo.service.server: cron1 started! 
+2025-10-20 11:09:19,105 69529 DEBUG ? odoo.service.server: cron0 polling for jobs 
+2025-10-20 11:09:20,127 69529 DEBUG ? odoo.service.server: cron1 polling for jobs 
+2025-10-20 11:10:19,165 69529 DEBUG ? odoo.service.server: cron0 polling for jobs 
+2025-10-20 11:10:21,198 69529 DEBUG ? odoo.service.server: cron1 polling for jobs 
+2025-10-20 11:11:19,225 69529 DEBUG ? odoo.service.server: cron0 polling for jobs 
+2025-10-20 11:11:22,269 69529 DEBUG ? odoo.service.server: cron1 polling for jobs 

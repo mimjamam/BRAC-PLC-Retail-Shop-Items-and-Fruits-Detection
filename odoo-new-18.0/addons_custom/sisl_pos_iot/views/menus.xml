@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Menu -->
+        <menuitem name="PoS Station"
+            id="menu_action_sisl_pos_station"
+            action="action_sisl_pos_station"
+            parent="point_of_sale.menu_point_config_product"/>
+        
+    </data>
+</odoo>

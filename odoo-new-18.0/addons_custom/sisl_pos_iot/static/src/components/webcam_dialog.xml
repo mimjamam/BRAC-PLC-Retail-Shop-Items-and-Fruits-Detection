@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates>
+    <t t-name="sisl_pos_iot.WebcamDialog">
+        <Dialog size="'md'" title="'AI-Powered Product Detection via Camera'">
+            <t t-if="state.cameraError">
+                <div class="alert alert-danger text-center p-4">
+                    <i class="fa fa-exclamation-triangle fa-3x mb-3"></i>
+                    <h4>Camera Error</h4>
+                    <p t-esc="state.cameraError"></p>
+                    <small class="text-muted">
+                        Please check your camera connection and browser permissions.
+                    </small>
+                </div>
+            </t>
+            <t t-else="">
+                <video t-ref="video" class="w-100 h-auto"/>
+                <img t-ref="image" alt="The screen capture will appear in this box." class="w-100 h-auto d-none"/>
+            </t>
+            <t t-set-slot="footer">
+                <t t-if="state.cameraError">
+                    <button class="btn btn-primary" t-on-click="retryCamera">
+                        <i class="fa fa-refresh"></i> Try Again
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="stopWebcam">
+                        <i class="fa fa-times"></i> Close
+                    </button>
+                </t>
+                <t t-elif="state.image">
+                    <button class="btn btn-success" t-on-click="confirm" t-att-disabled="state.loading">
+                        <t t-if="state.loading">
+                            <i class="fa fa-spinner fa-spin"></i>
+                            <span> Processing...</span>
+                        </t>
+                        <t t-else="">
+                            <i class="fa fa-check-square-o"></i> Confirm
+                        </t>
+                    </button>
+                    <button class="btn btn-info" t-on-click="recaptureImage" t-att-disabled="state.loading">
+                        <i class="fa fa-repeat"></i> Recapture Photo
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="stopWebcam">
+                        <i class="fa fa-times"></i> Close
+                    </button>
+                </t>
+                <t t-else="">
+                    <button class="btn btn-primary" t-on-click="captureImage">
+                        <i class="fa fa-camera"></i> Capture Photo
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="stopWebcam">
+                        <i class="fa fa-times"></i> Close
+                    </button>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+</templates>

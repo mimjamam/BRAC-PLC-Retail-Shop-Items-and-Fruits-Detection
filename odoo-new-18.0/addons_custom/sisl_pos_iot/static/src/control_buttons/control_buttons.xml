@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    
+    <t t-name="sisl_pos_iot.SelectPartnerButton" t-inherit="point_of_sale.SelectPartnerButton" t-inherit-mode="extension">
+        <xpath expr="//button[@class='set-partner btn btn-light btn-lg lh-lg text-truncate w-auto']" position="after">
+            <button class="btn btn-light btn-lg lh-lg text-truncate w-auto" t-on-click="onClickOpenCamera" title="Open Camera">
+                <i class="fa fa-camera me-1" role="img" aria-label="Open Camera" title="Open Camera"/>
+            </button>
+            <button class="btn btn-light btn-lg lh-lg text-truncate w-auto" t-on-click="onClickGetWeight" title="Get Weight">
+                <i class="fa fa-balance-scale" role="img" aria-label="Get Weight" title="Get Weight"/>
+            </button>
+        </xpath>
+    </t>
+    
+    <t t-name="sisl_pos_iot.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div[@class='control-buttons control-buttons-modal d-grid gap-2 mt-2']" position="inside">
+            <button class="btn btn-secondary btn-lg py-5" t-on-click="onClickOpenCamera" title="Open Camera">
+                <i class="fa fa-camera me-1" role="img" aria-label="Open Camera" title="Open Camera"/>Open Camera
+            </button>
+            <button class="btn btn-secondary btn-lg py-5" t-on-click="() => this.onClickGetWeight()" title="Get Weight">
+                <i class="fa fa-balance-scale" role="img" aria-label="Get Weight" title="Get Weight"/>Get Weight
+            </button>
+        </xpath>
+    </t>
+
+</templates>

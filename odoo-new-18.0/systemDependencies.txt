@@ -1,0 +1,2 @@
+sudo apt-get update
+sudo apt-get install bluetooth bluez bluez-tools python3-bluez rfkill python3-dev libbluetooth-dev

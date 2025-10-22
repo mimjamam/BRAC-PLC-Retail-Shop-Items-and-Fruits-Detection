@@ -1,0 +1,6 @@
+# Bluetooth dependencies for Odoo 18 CE
+pybluez==0.23
+requests==2.31.0
+
+# Alternative Bluetooth library (more modern)
+# bleak==0.21.1

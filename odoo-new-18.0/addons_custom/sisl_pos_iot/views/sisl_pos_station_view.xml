@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        
+        <!-- Search View -->
+        <record model="ir.ui.view" id="sisl_pos_station_search_view">
+            <field name="name">sisl.pos.station.search.view</field>
+            <field name="model">sisl.pos.station</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Name" filter_domain="[('name','ilike',self)]"/>
+                    <field name="code" string="Code" filter_domain="[('code','ilike',self)]"/>
+                    <field name="mac_address" string="MAC Address" filter_domain="[('mac_address','ilike',self)]"/>
+                    <field name="company_id" string="Company" filter_domain="[('company_id','ilike',self)]"/>
+                    <newline/>
+                    <filter string="Archived" name="inactive" domain="[('active','=',False)]"/>
+                    <newline/>
+                    <group expand="0" string="Group By...">
+                        <filter string="Status" name="state" domain="[]" context="{'group_by': 'state'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="company_id" enable_counters="1" icon="fa-building"/>
+                        <field name="state"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        
+        <!-- List View -->
+        <record id="sisl_pos_station_view_list" model="ir.ui.view">
+            <field name="name">sisl.pos.station.view.list</field>
+            <field name="model">sisl.pos.station</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="mac_address"/>
+                    <field name="port" optional="hide"/>
+                    <field name="state"/>
+                    <field name="company_id" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+
+        <!-- Form View -->
+        <record id="sisl_pos_station_view_form" model="ir.ui.view">
+            <field name="name">sisl.pos.station.view.form</field>
+            <field name="model">sisl.pos.station</field>
+            <field name="priority" eval="7"/>
+            <field name="arch" type="xml">
+                <form string="Form">
+                    <header>
+                        <button type="object"
+                            class="oe_highlight"
+                            string="Validate"
+                            name="action_validate"
+                            data-hotkey="v"
+                            invisible="state == 'done'"/>
+                        <button type="object"
+                            string="Cancel"
+                            name="action_cancel"
+                            data-hotkey="z"
+                            invisible="state in ['reject','cancel']"/>
+                        <button type="object"
+                            string="Reset to Draft"
+                            name="action_reset_to_draft"
+                            data-hotkey="q"
+                            invisible="state == 'draft'"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active == True"/>
+                        <div class="oe_button_box" name="button_box">
+                            <button class="oe_stat_button" type="object" name="toggle_active" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{'terminology': 'archive'}" invisible="1"/>
+                                <span name="active" class="o_stat_text text-success" invisible="active == False">Active</span>
+                                <span name="active" class="o_stat_text text-danger" invisible="active == True">Deactive</span>
+                            </button>
+                        </div>
+                        <field name="image_1920" widget="image" class="oe_avatar oe_right" nolabel="1" options="{'zoom': true}" readonly="state != 'draft'"/>
+                        <div class="oe_title">
+                            <h5>
+                                <label for="code" string="Code: "/>
+                                <field name="code" readonly="True" nolabel="1" class="oe_inline"/>
+                            </h5>
+                            <label for="name"/>
+                            <h1 class="oe_title mb-0">
+                                <field name="name" widget="char_emojis" required="True" readonly="state != 'draft'"/>
+                            </h1>
+                        </div>
+                        <notebook>
+                            <page name="page_general" string="General">
+                                <group>
+                                    <group>
+                                        <field name="mac_address" readonly="state != 'draft'"/>
+                                        <field name="port" readonly="state != 'draft'"/>
+                                    </group>
+                                    <group>
+                                        <field name="company_id" readonly="state != 'draft'"/>
+                                        <field name="currency_id" readonly="state != 'draft'"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page name="page_description" string="Description">
+                                <group string="Description">
+                                    <field name="description" widget="html" nolabel="1" placeholder="Description..." options="{'collaborative': True}" readonly="state != 'draft'"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- Action -->
+        <record model="ir.actions.act_window" id="action_sisl_pos_station">
+            <field name="name">PoS Station</field>
+            <field name="res_model">sisl.pos.station</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="domain">[]</field>
+            <field name="context">{}</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="sisl_pos_station_view_list"/>
+            <field name="target">current</field>
+            <field name="help" type="html">
+                <p class="oe_view_nocontent_create o_view_nocontent_smiling_face">
+                    Add a new record.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

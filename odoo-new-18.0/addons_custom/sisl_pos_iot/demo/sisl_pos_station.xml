@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record model="sisl.pos.station" id="sisl_pos_station_1">
+            <field name="name">Test PoS Station</field>
+            <field name="mac_address">94:54:C5:A9:9B:76</field>
+            <field name="port" eval="1"/>
+            <field name="state">done</field>
+            <field name="pos_product_detection_api_key">AIzaSyDFUSex1-L_o9xWvNsQmhzAdQbMs4oFq-0</field>
+            <field name="pos_product_detection_model">gemini-2.5-flash</field>
+            <field name="pos_product_detection_prompt">Analyze this image and identify the main object or food item.
+            
+                        Provide only the GENERAL category name in ONE word or simple phrase.
+                        Do NOT include colors, varieties, or descriptive adjectives.
+
+                        Examples:
+                        - If you see white rice or brown rice, just say: rice
+                        - If you see red apple or green apple, just say: apple
+                        - If you see cherry tomato or beefsteak tomato, just say: tomato
+
+                        Just respond with the general category name only, nothing else.</field>
+        </record>
+        
+    </data>
+</odoo>
